@@ -1,6 +1,6 @@
 services:
   nginx:
-    image: nginx
+    image: nginx:stable
     restart: unless-stopped
     env_file: .env
     logging:
@@ -25,7 +25,7 @@ services:
     networks:
       - my-network
   biblereadings:
-    image: ghcr.io/andyschott/biblereadings2:c5d13fe0a67df87c049ce8470bab37d9c926206e
+    image: ghcr.io/andyschott/biblereadings2:d82d202df3a4b8e0a93b82820c30b239555ed1a9
     logging:
       driver: "local"
     ports:
