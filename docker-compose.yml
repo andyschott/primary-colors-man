@@ -16,12 +16,10 @@ services:
       # Script to autoreload Nginx when certs are renewed
       - ./nginx/99-autoreload.sh:/docker-entrypoint.d/99-autoreload.sh
       - ./primarycolorsman/:/var/www/primarycolorsman
-      - ./swgoh-utils:/var/www/swgoh-utils
       - ./utils:/var/www/utils
       - ./palworld-utils:/var/www/palworld-utils
     depends_on:
       - biblereadings
-      - swgoh-api
     networks:
       - my-network
   biblereadings:
@@ -34,30 +32,6 @@ services:
       - ./biblereadings/environment.txt
     volumes:
       - ./biblereadings/data/:/home/app/
-    networks:
-      - my-network
-  swgoh-api:
-    image: ghcr.io/andyschott/swgoh-utils:f31d965d141ffad73fa3e390da0c13131eb78cf6
-    logging:
-      driver: "local"
-    ports:
-      - "8080"
-    env_file:
-      - ./swgoh-api/environment.txt
-    depends_on:
-      - db
-    networks:
-      - my-network
-  db:
-    image: postgres:18
-    restart: always
-    ports:
-      - 5432:5432
-    env_file:
-      - ./db/environment.txt
-    volumes:
-      - ./db/pgdata:/var/lib/postgresql/
-      - ./db/migrations:/db_migrations
     networks:
       - my-network
   payoutbot:
