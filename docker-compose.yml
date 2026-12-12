@@ -25,7 +25,7 @@ services:
     networks:
       - my-network
   biblereadings:
-    image: ghcr.io/andyschott/biblereadings2:d82d202df3a4b8e0a93b82820c30b239555ed1a9
+    image: ghcr.io/andyschott/biblereadings2:097cb2c67d595829422e531f3e5ba68881be2561
     logging:
       driver: "local"
     ports:
